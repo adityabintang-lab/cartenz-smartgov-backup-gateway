@@ -103,6 +103,10 @@ tar -xzf smartgov_database_TIMESTAMP.tar.gz -C ./restore/database
 mariadb -h HOST -u USER -p < ./restore/database/database.sql
 ```
 
+Arsip Oracle berisi ekspor logis Data Pump (`.dmp`) dan log. Salin `.dmp` ke direktori Oracle `DIRECTORY` pada server pemulihan, lalu jalankan `impdp` dengan `directory=...`, `dumpfile=...`, dan `full=y` dari container/host Oracle.
+
+Arsip SQL Server berisi backup native (`.bak`) untuk satu database. Salin `.bak` ke container/host SQL Server, jalankan `RESTORE FILELISTONLY` untuk mengetahui logical file names, lalu gunakan `RESTORE DATABASE ... WITH MOVE` dengan lokasi file data dan log yang sesuai.
+
 Contoh ekstraksi backup aplikasi ke direktori staging untuk diperiksa sebelum dipulihkan:
 
 ```bash
